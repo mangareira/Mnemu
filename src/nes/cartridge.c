@@ -7,9 +7,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-// [MUDANCA] le o cabecalho e cria o mapper a partir da ROM na memoria.
-// E o mesmo codigo que antes ficava no cartridge_init, trocando os fread por
-// leituras do ponteiro.
+ 
+ 
+ 
 static void cartridge_parse(cartridge_t *cart)
 {
   struct cartridge_header header;
@@ -35,7 +35,7 @@ static void cartridge_parse(cartridge_t *cart)
   cart->prg_base = sizeof(header) + ((header.mapper1 & HAS_TRAINER) ? OFFSET_TRAINER : 0);
   cart->chr_base = cart->prg_base + (cart->number_prg_banks * PRG_BANK_SIZE);
 
-  // [MUDANCA] confere se o arquivo tem mesmo todo o PRG/CHR que o cabecalho diz
+   
   if ((unsigned long)cart->chr_base + (unsigned long)cart->number_chr_banks * CHR_BANK_SIZE > cart->rom_size)
   {
     printf("[CART] ROM menor do que o cabecalho diz\n");
@@ -56,7 +56,7 @@ static void cartridge_parse(cartridge_t *cart)
          cart->mapper_id, cart->number_prg_banks, cart->number_chr_banks);
 }
 
-// [MUDANCA] ROM que ja esta na memoria (ESP32: embutida no firmware, na flash)
+ 
 cartridge_t *cartridge_init_memory(const unsigned char *data, unsigned long size)
 {
   cartridge_t *cart = calloc(1, sizeof(cartridge_t));
@@ -73,7 +73,7 @@ cartridge_t *cartridge_init_memory(const unsigned char *data, unsigned long size
   return cart;
 }
 
-// [MUDANCA] ROM em arquivo (PC): le o arquivo inteiro uma vez so
+ 
 cartridge_t *cartridge_init(const char *filename)
 {
   cartridge_t *cart = calloc(1, sizeof(cartridge_t));
@@ -217,9 +217,9 @@ void cartridge_create_mapper(cartridge_t *cart)
   }
 }
 
-// [MUDANCA] copia um trecho da ROM (antes: fseek + fread). Usado pelo mapper 000
-// e pela CHR RAM do mapper 001. O que passar do fim da ROM nao e copiado,
-// igual ao fread no fim do arquivo.
+ 
+ 
+ 
 static void cartridge_copy(cartridge_t *cart, unsigned char *bank, unsigned long size, unsigned long pos)
 {
   if (pos >= cart->rom_size)
@@ -239,8 +239,8 @@ void cartridge_load_chr_bank(cartridge_t *cart, unsigned char *bank, unsigned sh
   cartridge_copy(cart, bank, size, (unsigned long)cart->chr_base + offset);
 }
 
-// [MUDANCA] ponteiro direto para um banco dentro da ROM. O ponteiro e so
-// para leitura (no ESP32 e a flash): os mappers so o colocam em read_pages.
+ 
+ 
 unsigned char *cartridge_prg_ptr(cartridge_t *cart, unsigned long offset, unsigned long size)
 {
   const unsigned long prg_size = (unsigned long)cart->number_prg_banks * PRG_BANK_SIZE;
@@ -253,7 +253,7 @@ unsigned char *cartridge_chr_ptr(cartridge_t *cart, unsigned long offset, unsign
 {
   const unsigned long chr_size = (unsigned long)cart->number_chr_banks * CHR_BANK_SIZE;
   if (chr_size == 0 || offset + size > chr_size)
-    return NULL; // sem CHR ROM (jogo com CHR RAM): o mapper usa o cache antigo
+    return NULL;  
   return (unsigned char *)(cart->rom_data + cart->chr_base + offset);
 }
 
@@ -267,7 +267,7 @@ void cartridge_destroy(cartridge_t *cart)
   if (!cart)
     return;
 
-  // [MUDANCA] so libera a ROM se ela veio de malloc (no ESP32 ela esta na flash)
+   
   if (cart->rom_owned && cart->rom_data)
   {
     free((void *)cart->rom_data);

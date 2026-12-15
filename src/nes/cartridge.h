@@ -18,14 +18,14 @@ typedef struct bus_t bus_t;
 
 typedef struct cartridge
 {
-  // [MUDANCA] ANTES: FILE *rom (cada troca de banco fora do cache virava fseek + fread).
-  // AGORA: a ROM inteira fica acessivel por ponteiro.
-  //  - ESP32: aponta direto para a flash (a ROM vai embutida no firmware),
-  //    lida pelo cache de hardware, sem copiar nada para a RAM.
-  //  - PC: o arquivo inteiro e lido uma vez para um malloc.
+   
+   
+   
+   
+   
   const unsigned char *rom_data;
   unsigned long rom_size;
-  int rom_owned; // 1 = rom_data veio de malloc e e liberado no destroy
+  int rom_owned;  
   unsigned int prg_base;
   unsigned int chr_base;
   unsigned char number_prg_banks;
@@ -53,7 +53,7 @@ struct cartridge_header
 };
 
 cartridge_t *cartridge_init(const char *filename);
-// [MUDANCA] cria o cartucho a partir de uma ROM que ja esta na memoria (nao copia nem libera)
+ 
 cartridge_t *cartridge_init_memory(const unsigned char *data, unsigned long size);
 void cartridge_reset(cartridge_t *cart);
 void cartridge_destroy(cartridge_t *cart);
@@ -68,7 +68,7 @@ void cartridge_create_mapper(cartridge_t *cart);
 void cartridge_load_prg_bank(cartridge_t *cart, unsigned char *bank, unsigned short size, unsigned int offset);
 void cartridge_load_chr_bank(cartridge_t *cart, unsigned char *bank, unsigned short size, unsigned int offset);
 void cartridge_irq(cartridge_t *cart);
-// [MUDANCA] ponteiro direto para dentro da ROM (NULL se o trecho nao existe na ROM)
+ 
 unsigned char *cartridge_prg_ptr(cartridge_t *cart, unsigned long offset, unsigned long size);
 unsigned char *cartridge_chr_ptr(cartridge_t *cart, unsigned long offset, unsigned long size);
 

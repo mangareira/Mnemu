@@ -559,24 +559,24 @@ unsigned int nes_prof_finish = 0;
 NES_HOT void ppu_render_scanline(ppu2C02_t *ppu, unsigned short scanline)
 {
 #ifdef NES_CORE_PROFILE
-  unsigned int t0 = NES_PROF_NOW(); // [MUDANCA] medicao
+  unsigned int t0 = NES_PROF_NOW();  
 #endif
   ppu->scanline = scanline;
   ppu_transfer_scroll(ppu);
   ppu_render_background(ppu);
 #ifdef NES_CORE_PROFILE
-  unsigned int t1 = NES_PROF_NOW(); // [MUDANCA] medicao
+  unsigned int t1 = NES_PROF_NOW();  
   nes_prof_bg += t1 - t0;
 #endif
   ppu_render_sprites(ppu);
 #ifdef NES_CORE_PROFILE
-  unsigned int t2 = NES_PROF_NOW(); // [MUDANCA] medicao
+  unsigned int t2 = NES_PROF_NOW();  
   nes_prof_sprites += t2 - t1;
 #endif
   ppu_increment_y(ppu);
   ppu_finish_scanline(ppu);
 #ifdef NES_CORE_PROFILE
-  nes_prof_finish += NES_PROF_NOW() - t2; // [MUDANCA] medicao
+  nes_prof_finish += NES_PROF_NOW() - t2;  
 #endif
 }
 

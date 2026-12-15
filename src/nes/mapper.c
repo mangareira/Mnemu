@@ -16,16 +16,16 @@ void mapper_bank_init(bank_cache_t *cache, bank_t *banks, unsigned char num_bank
     cache->banks[i].last_used = 0;
     cache->banks[i].size = bank_size;
 
-    // [MUDANCA] o buffer so e alocado se for usado (ver mapper_get_bank).
-    // Com a ROM na memoria ele quase nunca e usado, e a RAM fica livre.
+     
+     
     cache->banks[i].bank_ptr = NULL;
   }
 }
 
 unsigned char *mapper_get_bank(bank_cache_t *cache, unsigned char bank_id, rom_type_t rom)
 {
-  // [MUDANCA] caminho rapido: o banco e so um ponteiro para dentro da ROM.
-  // Sem busca no cache, sem fread. Trocar de banco virou mudar um ponteiro.
+   
+   
   {
     const unsigned long size = cache->banks[0].size;
     const unsigned long offset = (unsigned long)bank_id * size;
@@ -35,8 +35,8 @@ unsigned char *mapper_get_bank(bank_cache_t *cache, unsigned char bank_id, rom_t
       return direct;
   }
 
-  // Daqui para baixo e o cache antigo, sem mudanca. So e usado quando o banco
-  // nao existe na ROM (ex.: jogo com CHR RAM, sem CHR ROM).
+   
+   
   cache->tick++;
 
   for (int i = 0, n = cache->num_banks; i < n; i++)
@@ -63,7 +63,7 @@ unsigned char *mapper_get_bank(bank_cache_t *cache, unsigned char bank_id, rom_t
 
   unsigned char *bank = cache->banks[bank_index].bank_ptr;
   unsigned long size = cache->banks[bank_index].size;
-  if (!bank) // [MUDANCA] aloca o buffer na primeira vez que ele e usado
+  if (!bank)  
   {
     bank = (unsigned char *)calloc(1, size);
     cache->banks[bank_index].bank_ptr = bank;
