@@ -1,0 +1,13 @@
+#ifndef MIRROR_MODE
+#define MIRROR_MODE
+
+typedef enum
+{
+  MIRROR_HORIZONTAL = 0,
+  MIRROR_VERTICAL = 1,
+  MIRROR_ONESCREEN_LO = 2,
+  MIRROR_ONESCREEN_HI = 3,
+  MIRROR_FOUR_SCREEN = 4,
+} mirror_t;
+
+#endif  

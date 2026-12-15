@@ -1,0 +1,48 @@
+#ifndef ESP32_CONFIG_H
+#define ESP32_CONFIG_H
+
+#define SERIAL_BAUD 115200
+#define SERIAL_TX_BUFFER 1024
+
+#define ROM_SYMBOL_START "_binary_data_kirby_nes_start"
+#define ROM_SYMBOL_END "_binary_data_kirby_nes_end"
+
+#define LCD_WIDTH 320
+#define LCD_HEIGHT 240
+#define LCD_ROTATION 1
+
+#define VIEW_X0 8
+#define VIEW_Y0 8
+#define VIEW_W 240
+#define VIEW_H 224
+#define VIEW_LCD_X ((LCD_WIDTH - VIEW_W) / 2)
+#define VIEW_LCD_Y ((LCD_HEIGHT - VIEW_H) / 2)
+
+#define VIDEO_SLOTS 4
+#define VIDEO_DMA_BUFFERS 2
+#define VIDEO_TASK_CORE 0
+#define VIDEO_TASK_STACK 4096
+#define VIDEO_TASK_PRIORITY 3
+
+#define AUDIO_SAMPLE_RATE 44100
+#define AUDIO_DMA_BUF_COUNT 4
+#define AUDIO_DMA_BUF_LEN 128
+#define AUDIO_MAX_SAMPLES 800
+#define AUDIO_DAC_CENTER 128
+#define AUDIO_VOLUME 4
+#define AUDIO_TASK_CORE 0
+#define AUDIO_TASK_STACK 4096
+#define AUDIO_TASK_PRIORITY 2
+
+#define BUTTON_GPIO_A 13
+#define BUTTON_GPIO_B 21
+#define BUTTON_GPIO_SELECT 22
+#define BUTTON_GPIO_START 19
+#define BUTTON_GPIO_UP 32
+#define BUTTON_GPIO_DOWN 33
+#define BUTTON_GPIO_LEFT 27
+#define BUTTON_GPIO_RIGHT 14
+
+#define PROFILE_REPORT_FRAMES 60
+
+#endif
