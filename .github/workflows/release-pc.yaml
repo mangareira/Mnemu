@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  SDL2_PACKAGE: https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-SDL2-2.32.10-1-any.pkg.tar.zst
+
 jobs:
   windows:
     name: Windows x64
@@ -18,14 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install MSYS2 (gcc + SDL2)
+      - name: Install MSYS2 (gcc)
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
           release: false
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-SDL2
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Install SDL2 2.32.10
+        shell: msys2 {0}
+        run: pacman -U --noconfirm "$SDL2_PACKAGE"
 
       - name: Install Python
         uses: actions/setup-python@v5
