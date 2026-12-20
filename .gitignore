@@ -2,3 +2,9 @@
 .vscode/*
 !.vscode/settings.json
 data/*.nes
+hardware/**/*-backups/
+hardware/**/fp-info-cache
+hardware/**/*.lck
+hardware/**/~*
+hardware/**/.history/
+hardware/**/*.kicad_prl

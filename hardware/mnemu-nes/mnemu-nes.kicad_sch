@@ -1,0 +1,340 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "326495b3-545f-4e52-9fc5-cc05408fee39")
+	(paper "A4")
+	(title_block
+		(title "Mnemu NES Handheld")
+		(rev "v0.1")
+	)
+	(lib_symbols)
+	(sheet
+		(at 13.97 149.86)
+		(size 92.71 44.45)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "064c0c45-b0ee-4230-9ea0-b37df616ce28")
+		(property "Sheetname" "Botoes"
+			(at 13.97 149.1484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "input.kicad_sch"
+			(at 13.97 194.8946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 207.01 13.97)
+		(size 77.47 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0f9e2f8f-8ff3-4496-9f51-26a3263d6292")
+		(property "Sheetname" "USB-Serial"
+			(at 207.01 13.2584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_uart.kicad_sch"
+			(at 207.01 80.5946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 13.97 13.97)
+		(size 92.71 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1c5ed1c1-2d62-43fa-8d7d-6a8420b1d088")
+		(property "Sheetname" "Energia"
+			(at 13.97 13.2584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 13.97 80.5946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 13.97 81.28)
+		(size 92.71 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "91855486-b21a-4b20-a6d3-1f26f69a73d1")
+		(property "Sheetname" "Audio"
+			(at 13.97 80.5684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 13.97 147.9046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 81.28)
+		(size 76.2 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9db40e67-68ec-45d7-abcb-11d49c25c73d")
+		(property "Sheetname" "Cartao SD"
+			(at 208.28 80.5684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sd.kicad_sch"
+			(at 208.28 147.9046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 107.95 81.28)
+		(size 97.79 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d87bc128-be75-4874-a92d-2085422ce971")
+		(property "Sheetname" "Tela"
+			(at 107.95 80.5684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "display.kicad_sch"
+			(at 107.95 147.9046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 107.95 13.97)
+		(size 97.79 66.04)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f605d6c3-80ac-405e-b0e4-f9a60d5749cd")
+		(property "Sheetname" "MCU"
+			(at 107.95 13.2584 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 107.95 80.5946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mnemu-nes"
+				(path "/326495b3-545f-4e52-9fc5-cc05408fee39"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
